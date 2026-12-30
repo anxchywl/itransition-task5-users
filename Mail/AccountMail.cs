@@ -11,6 +11,11 @@ public class AccountMail(Channel<Letter> letters)
         AddLetter(account, "Confirm your email", $"Open this link to confirm your email\n{link}");
     }
 
+    public void SendResetLink(Account account, string? link)
+    {
+        AddLetter(account, "Reset your password", $"Open this link to set a new password, it works for one day\n{link}");
+    }
+
     private void AddLetter(Account account, string subject, string text)
     {
         var letter = new Letter();
