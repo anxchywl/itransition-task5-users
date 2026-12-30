@@ -1,0 +1,10 @@
+@page
+@{
+    ViewData["Title"] = "Check your email";
+    var email = TempData.Peek("Email") ?? "your email";
+}
+<div class="text-center">
+    <h1 class="h4 mb-3">Check your email</h1>
+    <p>You are registered. Open the link we sent to <strong>@email</strong> to confirm it.</p>
+    <a class="btn btn-dark" asp-page="/Auth/Login">Sign in</a>
+</div>

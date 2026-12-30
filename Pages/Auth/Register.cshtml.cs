@@ -1,13 +1,16 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using UsersApp.Data;
+using UsersApp.Mail;
+using UsersApp.Security;
 
 namespace UsersApp.Pages.Auth;
 
-public class RegisterModel(AppDatabase database, PasswordHasher<Account> hasher) : AppPage
+public class RegisterModel(AppDatabase database, PasswordHasher<Account> hasher, LinkTokens tokens, AccountMail mail) : PageModel
 {
     [BindProperty]
     [Required(ErrorMessage = "Enter your name")]
@@ -44,8 +47,9 @@ public class RegisterModel(AppDatabase database, PasswordHasher<Account> hasher)
             ModelState.AddModelError("Email", "This email is already registered");
             return Page();
         }
-        ShowSuccess("You are registered and can sign in.");
-        return RedirectToPage("/Auth/Login");
+        SendConfirmLink(account);
+        TempData["Email"] = account.Email;
+        return RedirectToPage("/Auth/CheckEmail");
     }
 
     private Account CreateAccount()
@@ -62,5 +66,12 @@ public class RegisterModel(AppDatabase database, PasswordHasher<Account> hasher)
     {
         var databaseError = error.InnerException as PostgresException;
         return databaseError != null && databaseError.SqlState == PostgresErrorCodes.UniqueViolation;
+    }
+
+    private void SendConfirmLink(Account account)
+    {
+        var token = tokens.Create(account.Email);
+        var link = Url.PageLink("/Auth/Confirm", values: new { token });
+        mail.SendConfirmLink(account, link);
     }
 }
