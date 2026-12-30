@@ -22,6 +22,14 @@ public class LoginModel(AppDatabase database, PasswordHasher<Account> hasher) : 
     [DisplayFormat(ConvertEmptyStringToNull = false)]
     public string Password { get; set; } = "";
 
+    // true when the guard sent the user here
+    public bool Ended { get; set; }
+
+    public void OnGet(bool ended)
+    {
+        Ended = ended;
+    }
+
     public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid)
