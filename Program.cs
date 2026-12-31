@@ -27,6 +27,8 @@ using (var scope = app.Services.CreateScope())
     database.Database.Migrate();
 }
 
+app.UseExceptionHandler("/Error");
+app.UseStatusCodePagesWithReExecute("/Error", "?code={0}");
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

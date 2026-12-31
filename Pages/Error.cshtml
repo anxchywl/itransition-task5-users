@@ -1,0 +1,10 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="position-absolute top-50 start-50 translate-middle text-center">
+    <h1 class="h4 mb-3">Something went wrong</h1>
+    <p>@Model.Message</p>
+    <a asp-page="/Index">Back to the app</a>
+</div>
