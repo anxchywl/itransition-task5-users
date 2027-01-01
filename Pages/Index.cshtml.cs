@@ -17,6 +17,7 @@ public class IndexModel(AppDatabase database) : AppPage
         Accounts = await database.Accounts
             .OrderBy(account => account.LastSeen == null)
             .ThenByDescending(account => account.LastSeen)
+            .ThenBy(account => account.Id)
             .ToListAsync();
     }
 
