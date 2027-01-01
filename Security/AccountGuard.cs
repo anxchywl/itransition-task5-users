@@ -14,7 +14,7 @@ public class AccountGuard(RequestDelegate next)
         if (IsProtected(context) && !await MarkSeenAsync(context.User, database))
         {
             await context.SignOutAsync();
-            context.Response.Redirect("/Auth/Login?ended=true");
+            context.Response.Redirect("/login?ended=true");
             return;
         }
         await next(context);

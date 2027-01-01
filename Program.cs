@@ -12,7 +12,7 @@ builder.Services.AddRazorPages();
 builder.Services.AddDbContext<AppDatabase>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("Database")));
 builder.Services.AddDataProtection().PersistKeysToDbContext<AppDatabase>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options => options.LoginPath = "/Auth/Login");
+    .AddCookie(options => options.LoginPath = "/login");
 builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("Mail"));
 builder.Services.AddSingleton(Channel.CreateUnbounded<Letter>());
 builder.Services.AddSingleton<AccountMail>();
